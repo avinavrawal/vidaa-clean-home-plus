@@ -8,18 +8,8 @@
 # both prerequisites. It operates solely on your own device over your own SSH
 # connection, writes only to writable areas, and keeps a rollback (uninstall.sh).
 #
-# Usage:
-#   TV_HOST=192.168.1.50 TV_PORT=8008 SSH_KEY=~/.ssh/tv_key \
-#   CANDIDATE=./build/candidate-home.js ./scripts/deploy.sh
-#
-# Required env:
-#   TV_HOST    TV IP address (find it in the TV's network settings)
-#   SSH_KEY    path to the private key that logs into the TV as root
-#   CANDIDATE  path to the launcher bundle you built for YOUR TV
-#              (stock bundle + this overlay; see docs/INSTALL.md "Integrate")
-# Optional:
-#   TV_PORT    SSH port (default 8008)
-#
+# Prefer bash scripts/setup.sh --install. For a prepared reference installation
+# supply STOCK_BACKUP, CANDIDATE, TV_HOST, SSH_KEY and optionally TV_PORT.
 set -euo pipefail
 
 : "${TV_HOST:?set TV_HOST to your TV IP address}"
@@ -27,16 +17,18 @@ set -euo pipefail
 : "${CANDIDATE:?set CANDIDATE to your built launcher bundle}"
 TV_PORT="${TV_PORT:-8008}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-SSH=(ssh -p "$TV_PORT" -i "$SSH_KEY" -o BatchMode=yes root@"$TV_HOST")
+SSH=(ssh -o StrictHostKeyChecking=yes -p "$TV_PORT" -i "$SSH_KEY" -o BatchMode=yes root@"$TV_HOST")
 SRV=/var/local/alvidaa/stremio-server
 VEIL=/var/local/alvidaa/clean-home-veil
 
 case "$CANDIDATE" in /*) ;; *) CANDIDATE="$PWD/$CANDIDATE" ;; esac
 case "$SSH_KEY" in /*) ;; *) SSH_KEY="$PWD/$SSH_KEY" ;; esac
-export SSH_KEY CANDIDATE
+case "${STOCK_BACKUP:-}" in ""|/*) ;; *) STOCK_BACKUP="$PWD/$STOCK_BACKUP" ;; esac
+export SSH_KEY CANDIDATE STOCK_BACKUP
 bash "$HERE/scripts/check.sh" --install
 digest=$(node -e 'const fs=require("fs");console.log(require("crypto").createHash("sha256").update(fs.readFileSync(process.argv[1])).digest("hex"))' "$CANDIDATE")
-PIN=$(sed -n 's/^STOCK_MD5=\([0-9a-f]*\).*/\1/p' "$HERE/scripts/tv/swap.sh")
+# Use only the verified reference. Never derive this value from the target.
+PIN=e988dfe7992a8d2eecea72c24896de05
 echo ">> Checking original launcher and cache before uploading anything"
 "${SSH[@]}" "sh -s -- $PIN" <<'REMOTE'
 set -eu
@@ -63,7 +55,7 @@ echo ">> staging directories"
 echo ">> uploading control server + phone remote"
 "${SSH[@]}" "cat > $SRV/ctrl.js"      < "$HERE/server/ctrl.js"
 "${SSH[@]}" "cat > $SRV/ctrl.sh"      < "$HERE/scripts/tv/ctrl.sh"
-"${SSH[@]}" "cat > $VEIL/swap.sh"     < "$HERE/scripts/tv/swap.sh"
+sed "s/^STOCK_MD5=.*/STOCK_MD5=$PIN/" "$HERE/scripts/tv/swap.sh" | "${SSH[@]}" "cat > $VEIL/swap.sh"
 for f in remote.html input.js qrcode-generator.js icon-192.png icon-512.png apple-touch-icon.png; do
   "${SSH[@]}" "cat > $SRV/remote/$f" < "$HERE/remote/$f"
 done

@@ -1,0 +1,9 @@
+# Maintainer task for local Codex · Real TV gallery
+
+Use this task in the owner's local workspace with the owner's permission to capture the current TV interface. Preserve existing working changes and use a fresh branch from the latest GitHub main.
+
+1. Locate the release checkout, local project notes and any existing owner-approved screenshot tools. Check whether the owner already has an authorised local screen mirror or documented capture function. Use only the named TV. Do not scan the network, change firmware, obtain privileges, install a capture service or modify the TV setup.
+2. Use a supported read-only capture method on the real display. If available, capture Home, the favourite apps dock or input selector, and the Where to watch picker. Ask the owner to navigate if necessary. Avoid playback and protected video surfaces. If capture is unavailable, report the exact limitation. Do not substitute a browser demo or an upstream image.
+3. Keep originals outside Git. Crop or fully obscure QR codes, account details, private titles, location, network information and reflections. Strip metadata. Inspect the final pixels and check thumbnails at mobile and desktop widths. Do not publish frames containing secrets or personal information.
+4. Put only reviewed images in docs/screenshots/. Replace the README illustration with the Home view and add two smaller views with accurate alt text and captions. Identify the tested device and firmware only if verified. Preserve the setup prompt, risk notice and optional donation link.
+5. Check Markdown links, run bash tests/check.sh, review staged paths and prepare a gallery pull request. Do not include backups, raw captures, generated bundles, pairing data or local project notes. If the screenshots cannot be verified, leave the illustration labelled and explain what is missing.
