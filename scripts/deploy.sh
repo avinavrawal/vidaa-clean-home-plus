@@ -22,7 +22,7 @@
 #
 set -euo pipefail
 
-: "${TV_HOST:?set TV_HOST to your TV's IP}"
+: "${TV_HOST:?set TV_HOST to your TV IP address}"
 : "${SSH_KEY:?set SSH_KEY to your TV root private key}"
 : "${CANDIDATE:?set CANDIDATE to your built launcher bundle}"
 TV_PORT="${TV_PORT:-8008}"
