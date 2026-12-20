@@ -1,0 +1,27 @@
+# Your real keys — never commit these
+config.js
+
+# Built launcher bundles (device-specific; may contain your keys via OwnerVeilConfig)
+build/
+*.candidate.js
+candidate-*.js
+
+# Never commit: TV firmware / vendor bundles, backups, app binaries, secrets
+*.ipk
+*.pkg
+*.bin
+*.tar.gz
+*.zip
+app.js.stock
+*-backup/
+.private/
+*.pem
+*.key
+id_*
+*_ed25519*
+*remote-token*
+
+# OS / editor noise
+.DS_Store
+node_modules/
+*.log

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>TV Remote</title>
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TV Remote">
+<link rel="manifest" href="/manifest.webmanifest?k=__K__">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?k=__K__">
+<link rel="icon" href="/icon-192.png?k=__K__">
+<style>
+  :root {
+    --bg: #0b0d12; --ink: #f4f5f7; --muted: rgba(244,245,247,.62); --faint: rgba(244,245,247,.40);
+    --glass: rgba(255,255,255,.06); --glass-2: rgba(255,255,255,.10); --line: rgba(255,255,255,.10);
+    --accent: #d9f26b; --dark: #111318;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 70% at 85% -10%, rgba(120,140,255,.16), transparent 60%),
+                radial-gradient(90% 60% at -10% 110%, rgba(217,242,107,.08), transparent 60%), var(--bg);
+    color: var(--ink); font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none; overscroll-behavior: none;
+  }
+  main { max-width: 440px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 22px); display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; margin: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6b6b; }
+  .dot.on { background: var(--accent); box-shadow: 0 0 10px rgba(217,242,107,.6); }
+  .card { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 14px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin: 0 0 8px 2px; }
+  textarea {
+    width: 100%; min-height: 64px; resize: none; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+    background: rgba(0,0,0,.28); color: var(--ink); font: inherit; font-size: 18px; line-height: 1.4; outline: none;
+    -webkit-user-select: text; user-select: text;
+  }
+  textarea:focus { border-color: rgba(255,255,255,.45); }
+  .row { display: flex; gap: 10px; }
+  .hint { font-size: 12.5px; color: var(--faint); margin: 8px 2px 0; }
+  button {
+    flex: 1; border: 1px solid var(--line); border-radius: 16px; padding: 14px 8px; background: var(--glass-2); color: var(--ink);
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .08s ease, background .12s ease, border-color .12s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:active { transform: scale(.96); background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.5); }
+  button.primary { background: var(--ink); color: var(--dark); border-color: transparent; }
+  button.primary:active { background: #dfe1e6; }
+  button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .row.small button { padding: 12px 6px; font-size: 14px; }
+  /* Touch surface: swipe to move, tap an edge for one step, tap the middle for OK */
+  #pad {
+    position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 34px; border: 1px solid var(--line);
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.09), rgba(255,255,255,.035) 62%); touch-action: none; overflow: hidden;
+  }
+  #pad .ok { position: absolute; left: 50%; top: 50%; width: 34%; height: 34%; transform: translate(-50%,-50%); border-radius: 50%;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; letter-spacing: 1px; color: var(--muted); transition: background .12s ease, transform .1s ease; pointer-events: none; }
+  #pad .ok.hit { background: rgba(255,255,255,.28); transform: translate(-50%,-50%) scale(.95); color: var(--ink); }
+  #pad .arrow { position: absolute; width: 24px; height: 24px; opacity: .45; transition: opacity .12s ease; pointer-events: none; }
+  #pad .arrow.hit { opacity: 1; }
+  #pad .arrow svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #pad .up { left: 50%; top: 9%; transform: translateX(-50%); } #pad .down { left: 50%; bottom: 9%; transform: translateX(-50%) rotate(180deg); }
+  #pad .left { top: 50%; left: 9%; transform: translateY(-50%) rotate(-90deg); } #pad .right { top: 50%; right: 9%; transform: translateY(-50%) rotate(90deg); }
+  #pad .ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: rgba(255,255,255,.18); pointer-events: none; animation: rip .4s ease-out forwards; }
+  @keyframes rip { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  .sheet-wrap { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: flex-end; justify-content: center; z-index: 9; }
+  .sheet-wrap.open { display: flex; }
+  .sheet { width: 100%; max-width: 440px; background: #161922; border: 1px solid var(--line); border-radius: 26px 26px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom) + 20px); }
+  .sheet h2 { margin: 0 0 6px; font-size: 20px; }
+  .sheet ol { margin: 10px 0 18px; padding-left: 22px; color: var(--muted); line-height: 1.7; }
+  .sheet b { color: var(--ink); }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%); background: #22262f; border: 1px solid var(--line);
+    padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>TV Remote</h1>
+    <span class="pill"><span class="dot" id="dot"></span><span id="state">Connecting…</span></span>
+  </header>
+
+  <section class="card">
+    <p class="label">Type on TV</p>
+    <textarea id="text" rows="2" placeholder="Search or type here" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="clear">Clear</button>
+      <button id="send" class="primary">Search</button>
+    </div>
+    <p class="hint" id="where">For voice, tap the 🎤 on your phone's keyboard; it types straight onto the TV.</p>
+  </section>
+
+  <div id="pad" role="application" aria-label="Touch area: swipe to move, tap the middle for OK">
+    <span class="arrow up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+    <span class="arrow down"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+    <span class="arrow left"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+    <span class="arrow right"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+    <span class="ok" id="ok">OK</span>
+  </div>
+
+  <div class="row">
+    <button data-key="BACK"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-2"/></svg>Back</button>
+    <button data-key="HOME"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
+    <button data-key="SETTINGS"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button>
+  </div>
+  <div class="row small">
+    <button data-key="PLAYPAUSE" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M6 5v14l8-7z"/><path d="M17 5v14"/></svg></button>
+    <button data-key="VOLDOWN" aria-label="Volume down"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 12h4"/></svg></button>
+    <button data-key="MUTE" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
+    <button data-key="VOLUP" aria-label="Volume up"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 12h4M19 10v4"/></svg></button>
+  </div>
+  <button id="install"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 8v6M9 11h6"/></svg>Add to Home Screen</button>
+</main>
+
+<div class="sheet-wrap" id="sheet">
+  <div class="sheet">
+    <h2>Add the remote to your phone</h2>
+    <div id="ios" hidden>
+      <ol>
+        <li>Tap <b>Share</b> (the square with an arrow) in Safari.</li>
+        <li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+        <li>Open <b>TV Remote</b> from your home screen like any app.</li>
+      </ol>
+    </div>
+    <div id="android" hidden>
+      <ol>
+        <li>Tap <b>⋮</b> at the top right of Chrome.</li>
+        <li>Choose <b>Add to Home screen</b>, then <b>Add</b>.</li>
+        <li>Open <b>TV Remote</b> from your home screen like any app.</li>
+      </ol>
+    </div>
+    <div id="other" hidden>
+      <ol>
+        <li>Open your browser's menu.</li>
+        <li>Choose <b>Add to Home Screen</b> or <b>Install</b>.</li>
+      </ol>
+    </div>
+    <button class="primary" id="sheetDone">Got it</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var token = new URLSearchParams(location.search).get("k") || "";
+  var box = document.getElementById("text");
+  var timer = null, lastSent = "";
+  var APP_NAMES = { nuvio: "Nuvio", aiostreams: "AIOStreams", jellyfin: "Jellyfin", stremio: "Stremio" };
+
+  function q(path) { return path + "?k=" + encodeURIComponent(token); }
+  function post(path, body) {
+    return fetch(q(path), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).then(function (j) { online(true); return j; })
+      .catch(function () { online(false); return null; });
+  }
+  function online(ok, app) {
+    document.getElementById("dot").className = ok ? "dot on" : "dot";
+    document.getElementById("state").textContent = ok ? "Connected" : "TV not reachable";
+    if (app !== undefined) {
+      document.getElementById("where").textContent = app
+        ? "Typing goes into " + (APP_NAMES[app] || "the app") + ". For voice, tap the 🎤 on your keyboard."
+        : "Typing works in any app, including YouTube. For voice, tap the 🎤 on your keyboard.";
+    }
+  }
+  function status() {
+    fetch(q("/api/status")).then(function (r) { return r.json(); })
+      .then(function (j) { online(!!(j && j.ok), (j && j.app) || ""); }).catch(function () { online(false); });
+  }
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById("toast"); t.textContent = msg; t.className = "toast show";
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = "toast"; }, 1600);
+  }
+  function buzz() { if (navigator.vibrate) navigator.vibrate(8); }
+  function key(name) { buzz(); return post("/api/key", { key: name }); }
+
+  // Text: the TV follows the box as you type; Search presses Enter there.
+  function sendText(submit) {
+    var v = box.value;
+    if (!submit && v === lastSent) return;
+    lastSent = v;
+    post("/api/text", { text: v, submit: !!submit }).then(function () {
+      if (submit) { box.value = ""; lastSent = ""; }
+    });
+  }
+  box.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { sendText(false); }, 200); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); clearTimeout(timer); sendText(true); }
+  });
+  // A new typing session: forget what was typed before so nothing old is erased on the TV.
+  box.addEventListener("focus", function () { if (!box.value) { lastSent = ""; post("/api/text", { reset: true }); } });
+  document.getElementById("send").onclick = function () { buzz(); clearTimeout(timer); sendText(true); };
+  document.getElementById("clear").onclick = function () { buzz(); box.value = ""; sendText(false); box.focus(); };
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-key");
+      key(k).then(function (j) { if (k === "SETTINGS" && j) toast(j.quick ? "Quick settings" : "Settings"); });
+    });
+  });
+
+  // Touch surface
+  var pad = document.getElementById("pad"), ok = document.getElementById("ok");
+  var start = null;
+  function flash(el) { if (!el) return; el.classList.add("hit"); setTimeout(function () { el.classList.remove("hit"); }, 160); }
+  function ripple(x, y) {
+    var r = document.createElement("span"); r.className = "ripple"; r.style.left = x + "px"; r.style.top = y + "px";
+    pad.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 420);
+  }
+  function dirKey(d) { flash(pad.querySelector("." + d.toLowerCase())); key(d); }
+  pad.addEventListener("pointerdown", function (e) {
+    var rc = pad.getBoundingClientRect();
+    start = { x: e.clientX, y: e.clientY, rx: e.clientX - rc.left, ry: e.clientY - rc.top, moved: false, w: rc.width };
+    try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  pad.addEventListener("pointermove", function (e) {
+    if (!start) return;
+    var dx = e.clientX - start.x, dy = e.clientY - start.y, step = Math.max(34, start.w * 0.14);
+    if (Math.abs(dx) < step && Math.abs(dy) < step) return;
+    // A long swipe moves several steps, like dragging on an Apple TV remote.
+    start.moved = true;
+    dirKey(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "RIGHT" : "LEFT") : (dy > 0 ? "DOWN" : "UP"));
+    start.x = e.clientX; start.y = e.clientY;
+  });
+  pad.addEventListener("pointerup", function () {
+    if (!start) return;
+    var s = start; start = null;
+    if (s.moved) return;
+    ripple(s.rx, s.ry);
+    var cx = s.rx / s.w - 0.5, cy = s.ry / s.w - 0.5;
+    if (Math.abs(cx) < 0.2 && Math.abs(cy) < 0.2) { flash(ok); key("OK"); return; }
+    dirKey(Math.abs(cx) > Math.abs(cy) ? (cx > 0 ? "RIGHT" : "LEFT") : (cy > 0 ? "DOWN" : "UP"));
+  });
+  pad.addEventListener("pointercancel", function () { start = null; });
+
+  // Laptop keys
+  var map = { ArrowUp: "UP", ArrowDown: "DOWN", ArrowLeft: "LEFT", ArrowRight: "RIGHT", Enter: "OK", Escape: "BACK", Backspace: "BACK", " ": "PLAYPAUSE", h: "HOME", H: "HOME", s: "SETTINGS", S: "SETTINGS" };
+  document.addEventListener("keydown", function (e) {
+    if (e.target === box || e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = map[e.key]; if (!k) return;
+    e.preventDefault(); key(k);
+  });
+
+  // Add to Home Screen: use the browser's own prompt where it offers one, otherwise show the steps.
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  var install = document.getElementById("install");
+  if (standalone) install.style.display = "none";
+  install.onclick = function () {
+    if (deferred) { deferred.prompt(); deferred = null; return; }
+    var ua = navigator.userAgent;
+    var which = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(ua) ? "android" : "other";
+    ["ios", "android", "other"].forEach(function (id) { document.getElementById(id).hidden = id !== which; });
+    document.getElementById("sheet").className = "sheet-wrap open";
+  };
+  document.getElementById("sheetDone").onclick = function () { document.getElementById("sheet").className = "sheet-wrap"; };
+
+  status();
+  setInterval(status, 5000);
+})();
+</script>
+</body>
+</html>
