@@ -1,0 +1,23 @@
+# Real screenshot gallery
+
+The README currently shows a labelled illustration. Verified real-display captures are pending. No gallery images have been published yet.
+
+## Planned views
+
+| View | What to show | Caption guidance |
+| --- | --- | --- |
+| Home | The full Home screen and favourite apps dock | Explain the layout visible in the capture. |
+| Apps | The app dock or input selector | Describe the selected view and navigation focus. |
+| Continue Watching | A progress row using non-private example titles | Mention that rows depend on configured integrations. |
+| Where to watch | The provider picker for a public example title | Explain the available choices shown. |
+| Phone remote | The paired remote interface on the phone | Show controls with pairing details and private input hidden. |
+
+## Review before publishing
+
+Use an existing authorised, read-only capture method. Avoid playback and protected video surfaces. If a display capture is unavailable, ask the owner to provide a photograph or enable an already authorised mirror. Do not install services or change the TV.
+
+Keep originals outside the repository. Crop or fully obscure QR codes, pairing URLs, account details, private titles, network addresses, location and reflections. Strip metadata and inspect the final pixels at full size and at mobile and desktop thumbnail widths.
+
+Place only reviewed images in `docs/screenshots/`. Use the verified Home image as the README hero and add smaller views with descriptive alt text and accurate captions. Include the model and firmware only when verified and approved for publication. Keep the setup prompt, risk notice and optional donation link intact.
+
+Run `bash tests/check.sh` and check relative Markdown image links before submitting the gallery for review.

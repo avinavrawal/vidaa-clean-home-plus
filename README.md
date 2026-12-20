@@ -8,6 +8,8 @@ Put your favourite apps, HDMI inputs and unfinished shows on one screen. Use you
 
 *Illustration with fictional media. The layout, icons and available rows depend on your TV and apps.*
 
+[Real screenshot gallery](docs/SCREENSHOT-GALLERY.md) · Capture pending
+
 ## Try it on your computer
 
 1. Download the ZIP above and extract the entire folder.
