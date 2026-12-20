@@ -1,88 +1,47 @@
 # VIDAA Clean Home Plus
 
-A faster, ad-free home screen for Hisense VIDAA TVs, with a cross-app
-"continue watching" row, a "where to watch" picker that opens titles directly,
-and a phone remote you can actually type with.
+Put your favourite apps, HDMI inputs and unfinished shows on one screen. Use your phone to search instead of clicking through an on-screen keyboard.
 
-This is a **noncommercial community fork** of
-[nineodernein/hisense-vidaa-clean-home](https://github.com/nineodernein/hisense-vidaa-clean-home)
-(itself built on the MIT projects [alvidaa](https://github.com/carteakey/alvidaa)
-and [Free My TV](https://github.com/felipericardo/tv-launcher)). It adds a phone
-remote, continue-watching across apps, the streaming picker, and performance
-work. **Everything here is free. There is no paid version** — the upstream
-license is noncommercial (see [License](#license)). If it saves you from the
-stock VIDAA home screen, a tip is appreciated — see **[DONATE.md](DONATE.md)**.
+**[Download the offline demo](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/main.zip)** · [Check your TV](docs/COMPATIBILITY.md) · [Setup guide](docs/INSTALL.md) · [♥ Support the project](DONATE.md)
 
-> ⚠️ **Read [docs/RISKS.md](docs/RISKS.md) before you touch your TV.** This
-> replaces part of the TV's software. It needs root access you must obtain
-> yourself, it can brick a TV if your model/firmware differs, and it may void
-> your warranty. No warranty is provided. Not affiliated with or endorsed by
-> Hisense or VIDAA.
+![Illustration of the Clean Home Plus app dock, playback progress and phone keyboard](docs/preview.jpg)
 
-![Custom VIDAA home screen with a floating app dock](docs/preview.jpg)
-<!-- Add your own screenshot as docs/preview.jpg. Do not ship third-party icon
-     packs or wallpaper videos; the default build uses the TV's cached icons. -->
+*Illustration with fictional media. The layout, icons and available rows depend on your TV and apps.*
 
-## What you get
+## Try it on your computer
 
-- **A clean, fast home screen** — your real installed apps, HDMI inputs and TV
-  settings, no sponsored rows or ads. Long-press OK to reorder/remove favorites.
-- **Continue watching across apps** — in-progress titles from Stremio, Nuvio,
-  AIOStreams and Jellyfin in one row, with accurate per-episode time left.
-- **"Where to watch" picker** — pick a recommendation and choose where it opens;
-  it launches the title **directly** in Stremio/Nuvio/AIOStreams/Jellyfin (and
-  opens YouTube or a provider app to search where no direct link exists).
-- **Trending + "My list"** rows (TMDB trending; optional Trakt watchlist).
-- **A phone remote** (`remote/`) styled like the home screen: swipe trackpad,
-  volume, **typing that works in any app including YouTube**, voice via your
-  phone's own keyboard mic, and "Add to Home Screen" to pin it like an app.
+1. Download the ZIP above and extract the entire folder.
+2. Double-click **preview.html**. Use ← and → to move through apps, or ↑ and ↓ to change the featured title.
+3. Choose **Try the remote**. Swipe, press Home or type a search. The demo shows the action without sending anything to a TV.
 
-## What is NOT in this repo (and why)
+No account, API key or installation needed. The demos use sample data and run separately. Open the files directly from disk in a desktop browser.
 
-To keep this a defensible, legal release, it deliberately does **not** include:
+## What changes on the TV?
 
-- **The root method / any exploit.** You get root access yourself — see
-  [docs/INSTALL.md](docs/INSTALL.md#1-prerequisites). We link, we don't ship it.
-- **Hisense's launcher bundle or any TV firmware.** You build the launcher
-  against *your own* TV's bundle; we ship only our overlay source.
-- **The streaming apps** (Stremio, Nuvio, AIOStreams, Jellyfin/Moonfin). Install
-  those yourself from their official sources; this just makes a nice home for them.
-- **Any API keys.** Bring your own free TMDB/Trakt keys — see
-  [config.example.js](config.example.js).
+| Everyday task | Clean Home Plus |
+| --- | --- |
+| Find an app or input | Keep favourites in a dock without sponsored rows. Hold OK to edit favourites. |
+| Resume a show | See progress from configured integrations such as Jellyfin, Stremio, Nuvio and AIOStreams. |
+| Pick where to watch | Open a title directly where supported. Some apps only support search or opening the app. |
+| Search from the sofa | Scan the private QR code and use your phone keyboard, swipe pad or volume controls. |
 
-## Install
+The launcher does not remove ads inside apps. Streaming services, accounts and media are separate.
 
-See **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
+## Can I install it?
 
-1. Get root SSH access to your own TV (link in the install guide).
-2. Add your free TMDB key to `config.js` and build a launcher bundle for your TV.
-3. `TV_HOST=... SSH_KEY=... CANDIDATE=... ./scripts/deploy.sh`
-4. Roll back any time with `./scripts/uninstall.sh`.
+> [!WARNING]
+> **TV installation is experimental.** It requires existing authorised root access, a private launcher bundle built for your firmware and an independent recovery plan. A bad install can leave Home unusable or damage your TV. The ZIP contains source and demos. It cannot prepare a stock TV by itself.
 
-Reference-tested on a 55M650ME (firmware V0000.09.09C.P0930). Other models need
-the per-device integration step described in the install guide — the swap script
-**fails closed** if your stock bundle hash doesn't match, so it won't blindly
-overwrite the wrong file.
+- **New to VIDAA?** Start with [compatibility](docs/COMPATIBILITY.md). You can [request a model review](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml) without modifying anything.
+- **Already have a matching private build?** Read the [risks](docs/RISKS.md) and [recovery checklist](docs/RECOVERY.md), then follow the [setup guide](docs/INSTALL.md).
+- **Already installed?** See [phone pairing and troubleshooting](docs/INSTALL.md#phone-remote) or [recovery](docs/RECOVERY.md).
 
-## Repo layout
+## Help keep it free
 
-| Path | What |
-|------|------|
-| `launcher/` | The home-screen overlay (DOM/CSS, built on `AlvidaaFreeMyTV`). |
-| `server/ctrl.js` | Control server: phone remote, continue-watching aggregator. |
-| `remote/` | The phone remote web app (PWA) the server serves. |
-| `scripts/` | `deploy.sh`, `uninstall.sh`, and the TV-side `swap.sh`/`ctrl.sh`. |
-| `config.example.js` | Template for your own TMDB/Trakt keys. |
-| `docs/` | Install, risks, compatibility, recovery, privacy, porting. |
-| `LICENSE*`, `CREDITS.md`, `NOTICE.md` | Full license + attribution — keep them. |
+I started working on this because switching inputs and finding an app on our family TV should be easy. If it helped in your home, [support my work through GitHub Sponsors](DONATE.md). Every feature is free. You can also star the repo or share a [compatibility report](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml).
 
-## License
+## For contributors
 
-The maintainer contributions are **PolyForm Noncommercial 1.0.0** (see
-[LICENSE](LICENSE) and [LICENSE-SCOPE.md](LICENSE-SCOPE.md)),
-with upstream MIT portions from alvidaa, Free My TV and metal-fx retaining their
-notices (root `LICENSE.*`). **Personal, hobby and other noncommercial use is
-permitted; selling this or a product built from it is not** without the
-copyright holders' permission. Keep every notice if you redistribute. See
-[CREDITS.md](CREDITS.md). If you are forking from nineodernein's project,
-consider contributing improvements back upstream too.
+Run `bash tests/check.sh` with Bash and Node.js to check the public files, demos and installer guards offline. See [porting notes](docs/PORTING.md), [privacy](docs/PRIVACY.md) and [security](docs/SECURITY.md) before sharing a report.
+
+This is a noncommercial community fork of [nineodernein/hisense-vidaa-clean-home](https://github.com/nineodernein/hisense-vidaa-clean-home), built on [alvidaa](https://github.com/carteakey/alvidaa) and [Free My TV](https://github.com/felipericardo/tv-launcher). Covered contributions use [PolyForm Noncommercial 1.0.0](LICENSE). Retain all [notices](NOTICE.md), [credits](CREDITS.md) and applicable MIT licences. See [licence scope](LICENSE-SCOPE.md). No warranty or affiliation with Hisense, Toshiba, VIDAA or app providers.

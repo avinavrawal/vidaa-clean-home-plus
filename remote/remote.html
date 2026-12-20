@@ -9,9 +9,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TV Remote">
-<link rel="manifest" href="/manifest.webmanifest?k=__K__">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?k=__K__">
-<link rel="icon" href="/icon-192.png?k=__K__">
+<script>
+if (location.protocol !== "file:") {
+  [["manifest","manifest.webmanifest"],["apple-touch-icon","apple-touch-icon.png"],["icon","icon-192.png"]].forEach(function(pair){
+    var link=document.createElement("link");
+    link.rel=pair[0]; link.href="/"+pair[1]+"?k=__K__";
+    document.head.appendChild(link);
+  });
+}
+</script>
 <style>
   :root {
     --bg: #0b0d12; --ink: #f4f5f7; --muted: rgba(244,245,247,.62); --faint: rgba(244,245,247,.40);
@@ -148,6 +154,7 @@
 
 <script>
 (function () {
+  var demo = location.protocol === "file:";
   var token = new URLSearchParams(location.search).get("k") || "";
   var box = document.getElementById("text");
   var timer = null, lastSent = "";
@@ -155,6 +162,11 @@
 
   function q(path) { return path + "?k=" + encodeURIComponent(token); }
   function post(path, body) {
+    if (demo) {
+      var message = body.key || (body.submit ? "Search" : body.reset ? "Keyboard ready" : "Typing");
+      document.getElementById("where").textContent = "Demo · " + message + " · Nothing sent to a TV";
+      return Promise.resolve({ok:true});
+    }
     return fetch(q(path), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); }).then(function (j) { online(true); return j; })
       .catch(function () { online(false); return null; });
@@ -165,7 +177,7 @@
     if (app !== undefined) {
       document.getElementById("where").textContent = app
         ? "Typing goes into " + (APP_NAMES[app] || "the app") + ". For voice, tap the 🎤 on your keyboard."
-        : "Typing works in any app, including YouTube. For voice, tap the 🎤 on your keyboard.";
+        : "Select a search field on the TV first. App support varies. For voice, tap the 🎤 on your keyboard.";
     }
   }
   function status() {
@@ -201,7 +213,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function (b) {
     b.addEventListener("click", function () {
       var k = b.getAttribute("data-key");
-      key(k).then(function (j) { if (k === "SETTINGS" && j) toast(j.quick ? "Quick settings" : "Settings"); });
+      key(k).then(function (j) { if (!demo && k === "SETTINGS" && j) toast(j.quick ? "Quick settings" : "Settings"); });
     });
   });
 
@@ -262,8 +274,14 @@
   };
   document.getElementById("sheetDone").onclick = function () { document.getElementById("sheet").className = "sheet-wrap"; };
 
-  status();
-  setInterval(status, 5000);
+  if (demo) {
+    install.style.display = "none";
+    document.getElementById("state").textContent = "Offline demo";
+    document.getElementById("where").textContent = "Swipe, tap or type. Nothing will be sent to a TV.";
+  } else {
+    status();
+    setInterval(status, 5000);
+  }
 })();
 </script>
 </body>

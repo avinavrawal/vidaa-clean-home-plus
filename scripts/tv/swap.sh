@@ -31,9 +31,7 @@
 #   status    print the current bundle hash and engine pid; changes nothing
 #   dry       stock-only restart; no file or cache changes (the gate)
 #   install   stock -> candidate: atomic swap + JS-cache reset, then restart
-#   switch    candidate -> another candidate: same swap, keeps the stock
-#             backup and the original cache backup intact, so rollback
-#             still works
+#   switch    disabled; an update needs an independently verified prior state
 #   rollback  restore stock app.js + JS-cache, then restart
 #
 # Teardown: MODE=rollback restores everything. Files are written only under
@@ -53,7 +51,7 @@ ENVF=$DIR/engine.env
 LOG=/var/local/alvidaa/clean-home-veil/swap.log
 DONE=/var/local/alvidaa/clean-home-veil/swap.done
 STOCK_MD5=REPLACE_WITH_YOUR_STOCK_APP_JS_MD5  # per device/firmware; see docs/INSTALL.md
-CANDIDATE_MD5=$(/bin/md5sum "$CANDIDATE" | /bin/sed "s/[^0-9a-f].*//")
+
 
 log() { printf '%s\n' "$*" >> "$LOG"; }
 fail() { log "FAIL $*"; printf '%s\n' "FAIL $*" > "$DONE"; exit 1; }
@@ -116,26 +114,27 @@ fi
 /bin/rm -f "$DONE"
 log "=== switch-home mode=$MODE ==="
 
+case "$STOCK_MD5" in *[!0-9a-f]*|'') fail "stock hash missing or invalid" ;; esac
+[ "${#STOCK_MD5}" -eq 32 ] || fail "stock hash length"
+if [ "$MODE" = install ] || [ "$MODE" = rollback ]; then
+  stock=$(sha256sum "$BACKUP/app.js.stock") || fail "cannot verify backup"
+  [ "${stock%% *}" = 42ff3268aa9a0e65b1713439c9dad26e6f48c4d7ce1475da1e4364b71c44d9d1 ] || fail "unexpected backup SHA-256"
+fi
 case "$MODE" in
-  dry)
-    [ "$STOCK_MD5" != "REPLACE_WITH_YOUR_STOCK_APP_JS_MD5" ] || fail "STOCK_MD5 not pinned; discovery pass must run first"
-    [ "$(md5of "$APP")" = "$STOCK_MD5" ] || fail "dry run requires stock app.js"
-    ;;
-  install)
-    [ "$STOCK_MD5" != "REPLACE_WITH_YOUR_STOCK_APP_JS_MD5" ] || fail "STOCK_MD5 not pinned; discovery pass must run first"
-    [ "$(md5of "$APP")" = "$STOCK_MD5" ] || fail "install requires stock app.js"
-    [ "$(md5of "$CANDIDATE")" = "$CANDIDATE_MD5" ] || fail "candidate hash mismatch"
-    [ -f "$BACKUP/app.js.stock" ] || fail "stock backup missing"
-    [ ! -e "$BACKUP/compiled_js" ] || fail "cache backup already present"
-    ;;
-  switch)
-    [ "$(md5of "$CANDIDATE")" = "$CANDIDATE_MD5" ] || fail "candidate hash mismatch"
-    [ -f "$BACKUP/app.js.stock" ] || fail "stock backup missing"
+  install|dry)
+    [ "$(md5of "$APP")" = "$STOCK_MD5" ] || fail "requires stock app.js"
+    if [ "$MODE" = install ]; then
+      [ -s "$CANDIDATE" ] || fail "missing candidate"
+      [ "$(md5of "$BACKUP/app.js.stock")" = "$STOCK_MD5" ] || fail "invalid stock backup"
+      for d in compiled_js uncompiled_js; do
+        [ -d "$CACHE/$d" ] && [ ! -e "$BACKUP/$d" ] || fail "unexpected cache state"
+      done
+    fi
     ;;
   rollback)
-    [ -f "$BACKUP/app.js.stock" ] || fail "stock backup missing"
+    [ "$(md5of "$BACKUP/app.js.stock")" = "$STOCK_MD5" ] || fail "invalid stock backup"
     ;;
-  *) fail "unknown mode: $MODE" ;;
+  *) fail "unsupported mode: $MODE" ;;
 esac
 
 old=$(live_engine)
@@ -151,18 +150,14 @@ stop_engine || fail "SIGTERM did not clear hisenseUI; refusing to launch a secon
 log "engine stopped"
 
 # Mutate files only while the UI engine is down (55A7KAU lesson).
-if [ "$MODE" = install ] || [ "$MODE" = switch ]; then
+if [ "$MODE" = install ]; then
   tmp="$APP.alvidaa-tmp"
   /bin/cp "$CANDIDATE" "$tmp" || fail "cannot stage candidate"
   /bin/chown 305:305 "$tmp" || fail "cannot set owner 305:305"
   /bin/chmod 0664 "$tmp" || fail "cannot set mode 0664"
   /bin/mv -f "$tmp" "$APP" || fail "cannot install candidate"
   for d in compiled_js uncompiled_js; do
-    if [ "$MODE" = install ]; then
-      /bin/mv "$CACHE/$d" "$BACKUP/$d" || fail "cannot back up $d"
-    else
-      /bin/rm -rf "$CACHE/$d" || fail "cannot clear $d"
-    fi
+    /bin/mv "$CACHE/$d" "$BACKUP/$d" || fail "cannot back up $d"
     /bin/mkdir "$CACHE/$d" || fail "cannot recreate $d"
     /bin/chown 311:311 "$CACHE/$d" || fail "cannot own $d"
     /bin/chmod 0751 "$CACHE/$d" || fail "cannot chmod $d"

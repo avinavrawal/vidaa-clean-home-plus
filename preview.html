@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Clean Home Plus · Offline preview</title>
+<style>
+body{margin:0;background:#0c1016;color:white;font:16px system-ui}
+#tv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+footer{padding:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button,a{color:#dbff80;background:#202632;border:none;border-radius:10px;padding:10px 14px;font:inherit}
+</style>
+<div id="tv" aria-label="Sample home screen"></div>
+<footer><strong>Offline preview</strong> Sample titles only. Use the arrow keys or these buttons.
+<button id="left">← Previous app</button><button id="right">Next app →</button>
+<button id="scene">Change title</button><a href="remote/remote.html">Try the remote</a></footer>
+<script src="launcher/native-core.js"></script>
+<script src="launcher/native-dock.js"></script>
+<script>
+// Render the actual dock with synthetic data. Never mount the native component.
+const component = AlvidaaFreeMyTV({key:{KEYMAP:{}},storage:{get:()=>null}});
+const model = Object.assign(component.data(),component.methods);
+function scenery(i) {
+  const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+  canvas.width=1600; canvas.height=900;
+  const colors=[['#102443','#d57776','#ffc279'],['#081239','#1a737a','#96daca'],
+    ['#38213d','#c84d42','#fbb976'],['#0d133b','#6351a6','#fa94ad'],['#10263c','#39769b','#e0cdaa']][i];
+  const sky=ctx.createLinearGradient(0,0,0,610);
+  colors.forEach((color,j)=>sky.addColorStop(j/2,color));
+  ctx.fillStyle=sky; ctx.fillRect(0,0,1600,900);
+  ctx.fillStyle='#fff4ce'; ctx.beginPath(); ctx.arc(1160-i*95,255+i*20,79,0,2*Math.PI); ctx.fill();
+  for(let layer=0;layer<6;layer++){
+    ctx.fillStyle='rgba(7,17,36,'+(.24+layer*.14)+')';
+    ctx.beginPath(); ctx.moveTo(0,900);
+    for(let x=0;x<=1600;x++){
+      const t=x+layer*157+i*353;
+      ctx.lineTo(x,365+layer*72+88*Math.sin(t/140)+34*Math.cos(t/62)+11*Math.sin(t/19)+4*Math.sin(t/5)+2*Math.sin(t*1.9));
+    }
+    ctx.lineTo(1600,900); ctx.fill();
+  }
+  return canvas.toDataURL('image/jpeg',.88);
+}
+model.apps=['Jellyfin','Stremio','Nuvio','Music','Photos'].map((appName,i)=>({appName,appId:String(i+1)}));
+model.favorites=model.apps.map(a=>a.appId);
+model.watchItems=['After the Ridge','Northern Lights','The Crossing','Night Shift','Blue Horizon'].map((title,i)=>({
+  title,key:String(i),thumb:scenery(i),eyebrow:'CONTINUE WATCHING',heroLine:'',progress:.26+i*.12,
+  remainingLine:(37-i*6)+' min left'
+}));
+model.rows=[{id:'demo',title:'Continue watching',items:model.watchItems}];
+model.motion=false;
+function h(tag,props,children){
+  const el=document.createElement(tag);
+  Object.assign(el.style,props.style);
+  for(const [k,v] of Object.entries(props.attrs||{}))el.setAttribute(k,v);
+  for(const child of [children].flat(Infinity))if(child!=null)el.append(child);
+  return el;
+}
+function draw(step=0,change=0){
+  model.index=(model.index+step+model.apps.length)%model.apps.length;
+  model.heroIndex=(model.heroIndex+change+model.watchItems.length)%model.watchItems.length;
+  model.heroBdA=model.watchItems[model.heroIndex].thumb;
+  model.heroBdActive='a';
+  document.getElementById('tv').replaceChildren(component.render.call(model,h));
+}
+document.getElementById('left').onclick=()=>draw(-1);
+document.getElementById('right').onclick=()=>draw(1);
+document.getElementById('scene').onclick=()=>draw(0,1);
+window.onresize=()=>draw();
+window.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  draw(Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp'));
+};
+draw();
+</script>
+</html>

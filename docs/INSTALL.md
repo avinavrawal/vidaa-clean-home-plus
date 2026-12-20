@@ -1,94 +1,66 @@
-# Install guide
+# Set up Clean Home Plus
 
-> Do not skip [RISKS.md](RISKS.md). This changes TV software and can brick a TV
-> on a mismatched model/firmware. Everything below runs on **your own** TV.
+## Try the demos first
 
-## 1. Prerequisites
+[Download the ZIP](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/main.zip), extract it and open **preview.html** directly. Click **Try the remote** to open the second demo. If you see source code, extract the archive and open the HTML file in a browser instead of viewing it on GitHub.
 
-### a) Root SSH access to your TV
-This project does **not** provide a jailbreak/exploit, and never will. You must
-obtain root (dropbear SSH, typically on port 8008) on your own TV first. Use the
-established community method for your VIDAA generation — the upstream project
-[nineodernein/hisense-vidaa-clean-home](https://github.com/nineodernein/hisense-vidaa-clean-home)
-documents the agent-assisted access workflow it uses, and the
-[alvidaa](https://github.com/carteakey/alvidaa) project has device research.
-Confirm you can run:
+## Check the project locally
+
+In Terminal, open the extracted project folder. On macOS you can type `cd `, drag the folder into Terminal and press Return. With Bash and [Node.js](https://nodejs.org/) installed, run
 
 ```bash
-ssh -p 8008 -i /path/to/your_tv_key root@YOUR_TV_IP 'uname -a'
+bash scripts/check.sh
 ```
 
-If you can't get root, stop here — the rest cannot work.
+This checks local files and syntax without contacting the TV. A pass does not establish TV support.
 
-### b) A free TMDB key (and optionally Trakt)
-Copy the config template and fill in your own keys:
+## Before a TV install
+
+Stop here unless **all** of these are true.
+
+- [ ] You have the [exact reference profile](COMPATIBILITY.md), an unmodified stock launcher and authorised root SSH access on your own TV.
+- [ ] You have read the [risks](RISKS.md), verified the stock SHA-256 independently and prepared [recovery](RECOVERY.md) outside the Home interface.
+- [ ] You have a reviewed, device-specific `build/candidate-home.js` created privately from your own original launcher and the Plus overlay. **This repo has no automatic bundle builder.** A copy of the stock file, an individual overlay file or a renamed ZIP will not work. See [build requirements](PORTING.md).
+- [ ] You have no conflicting installation in the shared server and backup directories. Deployment can overwrite existing server files and stop a running service. This procedure supports first installs only.
+
+If anything is missing, stay with the demo and [request help](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml). Never post a bundle or credentials.
+
+## First install for an already prepared device
+
+The stock fingerprint is deliberately unset. After reviewing all the checks above, replace only the placeholder on the `STOCK_MD5=` assignment in your **private** copy of `scripts/tv/swap.sh` with the reference MD5 from that file's header. Never substitute a different device's hash. MD5 is a compatibility check, not authentication.
+
+Set these values in the same terminal. Replace the example host, private key path and port with your existing SSH settings.
 
 ```bash
-cp config.example.js config.js
-# edit config.js — add your TMDB API read key; Trakt is optional
+export TV_HOST="your-tv-host"
+export TV_PORT="8008"
+export SSH_KEY="$HOME/.ssh/your-tv-key"
+export CANDIDATE="$PWD/build/candidate-home.js"
+bash scripts/check.sh --install
 ```
 
-`config.js` is git-ignored. Never commit real keys.
+The extra local checks cover the key file, bundle syntax and reference pin. They cannot judge what the bundle does. Verify the SSH host identity separately. Keep your recovery session open.
 
-### c) Node.js on your computer (to build the launcher bundle).
-
-## 2. Integrate the overlay into YOUR launcher bundle
-
-The home screen is an overlay that must be combined with your TV's own launcher
-bundle (`/APPS/channelA/operation-ui/apps/launcher/js/app.js`) plus your
-`config.js`, producing a "candidate" bundle you then deploy.
-
-- **Reference path (same bundle family as upstream):** the overlay drops into an
-  alvidaa/clean-home-style bundle by replacing its dock module with
-  `launcher/native-dock.js` and injecting the icon config and `OwnerVeilConfig`
-  from `config.js`.
-- **Other models / a stock bundle:** integrating the overlay into a different
-  bundle shape is the device-specific part. This is exactly what the upstream
-  project's **agent-assisted workflow** is for — point a coding agent at your TV
-  and the upstream repo, and let it adapt the integration and pin the paths for
-  your model. Do not flash a blind `.bin`/`.pkg`.
-
-Save the result as `build/candidate-home.js`.
-
-> Record your **stock** bundle hash before you change anything — you'll need it
-> in the next step and for safe rollback:
-> ```bash
-> ssh -p 8008 -i KEY root@TV 'md5sum /APPS/channelA/operation-ui/apps/launcher/js/app.js'
-> ```
-
-## 3. Pin the safety hash
-
-Edit `scripts/tv/swap.sh` and set `STOCK_MD5` to the hash you just recorded. The
-swap script refuses to run until this matches your TV's current stock bundle, so
-it cannot overwrite the wrong file. Leave it as the placeholder and `install`
-will fail closed by design.
-
-## 4. Deploy
+**The following command writes to your TV and restarts Home.** Run it once only after the checks pass.
 
 ```bash
-TV_HOST=YOUR_TV_IP \
-TV_PORT=8008 \
-SSH_KEY=/path/to/your_tv_key \
-CANDIDATE=./build/candidate-home.js \
-./scripts/deploy.sh
+bash scripts/deploy.sh
 ```
 
-This uploads the control server, the phone remote and your candidate bundle,
-backs up your stock launcher (first run only), starts the server, and swaps the
-home screen. The control server can take 1–2 minutes to begin listening.
+Wait for `OK mode=install`. A timeout, connection loss or failure means the state is uncertain. Stop and follow [recovery](RECOVERY.md). A successful result confirms the script completed. Check Home, app launch, return with the physical remote, HDMI switching and volume yourself.
 
-## 5. Use the phone remote
+## Phone remote
 
-On the new home screen a QR code appears top-right ("Phone remote — scan to
-control"). Scan it from a phone on the same network, then tap **Add to Home
-Screen** to pin it. Typing in the box goes to whatever app is on the TV
-(including YouTube); for voice, tap your phone keyboard's mic.
+1. Keep the phone and TV on the same trusted home network. Wait up to two minutes for the control server.
+2. Scan the **Phone remote** QR on Home. Keep its URL private. The current QR implementation needs a usable global IPv6 address on the TV and local IPv6 connectivity to the phone.
+3. Try navigation, then select a search field on the TV and type on the phone. Support varies by app. Use your keyboard microphone for dictation.
+4. Optionally choose Add to Home Screen in your browser if available.
 
-## 6. Roll back
+| Symptom | Next check |
+| --- | --- |
+| Offline demo instead of Connected | Open the QR link on your phone. A local HTML file always runs in demo mode. |
+| No QR or unreachable TV | Check IPv6 availability and guest Wi-Fi isolation. Do not expose ports to the internet. |
+| Empty rows | Check the source app, account and playback progress. Metadata needs your own configured keys. |
+| Home is blank or the command failed | Preserve the backup and recovery session. [Review recovery](RECOVERY.md) before doing anything else. |
 
-```bash
-TV_HOST=YOUR_TV_IP SSH_KEY=/path/to/your_tv_key ./scripts/uninstall.sh
-```
-
-Restores your original Hisense home screen from the backup and stops the server.
-See [RECOVERY.md](RECOVERY.md) if anything looks wrong.
+If the setup helped, [support ongoing development](../DONATE.md) or [share your results](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml).

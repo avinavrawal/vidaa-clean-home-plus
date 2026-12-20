@@ -25,3 +25,15 @@ id_*
 .DS_Store
 node_modules/
 *.log
+
+# Local app state, environment and private device copies
+appdata/
+.env
+.env.*
+*.stock
+*.tar
+*.tgz
+engine.env
+config.json
+remote-token
+mqtt_tokens.json

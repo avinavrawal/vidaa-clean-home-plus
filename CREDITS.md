@@ -49,7 +49,7 @@ is implied.
 
 Linked for users who want to find the reference clips. No original MP4, converted
 copy or private icon pack is bundled. The links do not grant redistribution
-rights or relicense third-party media. See [the media guide](ANIMATED-WALLPAPERS.md)
+rights or relicense third-party media. See [the media guide](https://github.com/nineodernein/hisense-vidaa-clean-home/blob/main/ANIMATED-WALLPAPERS.md)
 for downloading to a private folder and preparing your own clips.
 
 ## Additional native SDK research
@@ -62,7 +62,7 @@ not additional hardware validations of this repository's dock.
 
 ## App and preview research
 
-The [provider research handoff](CONTINUE-WATCHING.md) links the reviewed primary
+The [provider research handoff](https://github.com/nineodernein/hisense-vidaa-clean-home/blob/main/CONTINUE-WATCHING.md) links the reviewed primary
 implementations: Jellyfin server/controller and VIDAA installer, Google's Cobalt
 storage schema and YouTube Data API history, YouTube.js, Universal Trakt Scrobbler
 and amazon-vod-fireos. These links document research and client differences; they
@@ -75,11 +75,15 @@ Their browser/iOS design concepts still require adaptation to the native rendere
 
 ## Remote control and coding-agent operation
 
-[REMOTE-AND-BROWSER.md](REMOTE-AND-BROWSER.md) cites the Hisense e-manual and
+[REMOTE-AND-BROWSER.md](https://github.com/nineodernein/hisense-vidaa-clean-home/blob/main/REMOTE-AND-BROWSER.md) cites the Hisense e-manual and
 pinned upstream remote-client research from Krazy998/mqtt-hisensetv and
 adamazad/vidaa-remote. No client source, certificates or pairing credentials from
 those projects are bundled. Review their licenses and defaults before reuse.
-[AGENT-TROUBLESHOOTING.md](AGENT-TROUBLESHOOTING.md) links Anthropic's official
+[AGENT-TROUBLESHOOTING.md](https://github.com/nineodernein/hisense-vidaa-clean-home/blob/main/AGENT-TROUBLESHOOTING.md) links Anthropic's official
 Claude Code permissions and project-instruction documentation. These references
 do not imply endorsement, universal TV support or an ability to override an
 agent's policies.
+
+## QR code generator
+
+[QR Code Generator for JavaScript](remote/qrcode-generator.js) by Kazuhiko Arase, copyright 2009. MIT licence as stated in its source header.

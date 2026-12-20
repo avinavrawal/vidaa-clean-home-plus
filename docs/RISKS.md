@@ -36,7 +36,7 @@ Don't expose their ports to the internet. See [PRIVACY.md](PRIVACY.md).
 ## No commercial use / no reselling
 The code is noncommercial-licensed. Don't sell it, sell a product built from it,
 or bundle it into a paid device/service without the copyright holders' permission.
-Donations for your own time/hosting are fine; a price on the software is not.
+Support is voluntary and gives no additional rights or features.
 
 ## This is community software
 It is not affiliated with, endorsed by, or supported by Hisense or VIDAA.

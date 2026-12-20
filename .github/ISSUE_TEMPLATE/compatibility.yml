@@ -1,0 +1,39 @@
+name: TV compatibility
+description: Request a model review or share what worked on your TV.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Never include serial numbers, QR codes, remote URLs, screenshots of account pages, IP addresses, keys, firmware files or logs.
+  - type: input
+    id: model
+    attributes:
+      label: Brand and retail model
+      placeholder: Toshiba 55M650ME
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Software version (if known)
+      description: Copy only the software version from the TV information screen.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far did you get?
+      options:
+        - Checking compatibility before making any changes
+        - Offline demo
+        - Local source check
+        - Private build
+        - Running on TV
+        - Recovery
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What worked, or where did you get stuck?
+      description: Include the project revision if known. Describe results in your own words.
+    validations:
+      required: true
