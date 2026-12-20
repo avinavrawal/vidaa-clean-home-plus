@@ -4,6 +4,8 @@ cd "$(dirname "$0")/.."
 bash scripts/check.sh
 node tests/preview.js
 node tests/remote.js
+node tests/check-bundle.mjs
+node tests/build-cli.mjs
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 printf '#!/bin/sh\ntouch "$FLAG"\nexit 1\n' > "$scratch/ssh"

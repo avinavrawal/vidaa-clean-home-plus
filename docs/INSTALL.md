@@ -20,7 +20,7 @@ Stop here unless **all** of these are true.
 
 - [ ] You have the [exact reference profile](COMPATIBILITY.md), an unmodified stock launcher and authorised root SSH access on your own TV.
 - [ ] You have read the [risks](RISKS.md), verified the stock SHA-256 independently and prepared [recovery](RECOVERY.md) outside the Home interface.
-- [ ] You have a reviewed, device-specific `build/candidate-home.js` created privately from your own original launcher and the Plus overlay. **This repo has no automatic bundle builder.** A copy of the stock file, an individual overlay file or a renamed ZIP will not work. See [build requirements](PORTING.md).
+- [ ] You have a reviewed, device-specific `build/candidate-home.js` created privately from your own original launcher and the Plus overlay. The [offline builder](PORTING.md#offline-private-build) requires private original modules and independently verified fingerprints. A copy of the stock file, an individual overlay file or a renamed ZIP will not work. See [build requirements](PORTING.md).
 - [ ] You have no conflicting installation in the shared server and backup directories. Deployment can overwrite existing server files and stop a running service. This procedure supports first installs only.
 
 If anything is missing, stay with the demo and [request help](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml). Never post a bundle or credentials.

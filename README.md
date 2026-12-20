@@ -42,6 +42,6 @@ I started working on this because switching inputs and finding an app on our fam
 
 ## For contributors
 
-Run `bash tests/check.sh` with Bash and Node.js to check the public files, demos and installer guards offline. See [porting notes](docs/PORTING.md), [privacy](docs/PRIVACY.md) and [security](docs/SECURITY.md) before sharing a report.
+Run `bash tests/check.sh` with Bash and Node.js to check the public files, demos, private builder and installer guards offline. See the [private build guide](docs/PORTING.md#offline-private-build) for the builder’s inputs and limits. See [porting notes](docs/PORTING.md), [privacy](docs/PRIVACY.md) and [security](docs/SECURITY.md) before sharing a report.
 
 This is a noncommercial community fork of [nineodernein/hisense-vidaa-clean-home](https://github.com/nineodernein/hisense-vidaa-clean-home), built on [alvidaa](https://github.com/carteakey/alvidaa) and [Free My TV](https://github.com/felipericardo/tv-launcher). Covered contributions use [PolyForm Noncommercial 1.0.0](LICENSE). Retain all [notices](NOTICE.md), [credits](CREDITS.md) and applicable MIT licences. See [licence scope](LICENSE-SCOPE.md). No warranty or affiliation with Hisense, Toshiba, VIDAA or app providers.
