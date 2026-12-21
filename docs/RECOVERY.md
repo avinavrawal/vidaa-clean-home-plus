@@ -15,9 +15,12 @@ If the engine is down, access is lost, the backup is uncertain or firmware chang
 
 ## Return to stock Home
 
-For a completed install on unchanged firmware with verified backups and a live engine, use the same exported TV_HOST, TV_PORT and SSH_KEY from [setup](INSTALL.md). Run from the repository root.
+For a completed install on unchanged firmware with verified backups and a live engine, enter the same connection details used during [setup](INSTALL.md). Replace these examples locally and run from the repository root.
 
 ```bash
+export TV_HOST="your-tv-address"
+export TV_PORT="8008"
+export SSH_KEY="$HOME/.ssh/your-tv-key"
 bash scripts/uninstall.sh
 ```
 
