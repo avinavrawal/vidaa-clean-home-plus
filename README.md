@@ -2,7 +2,7 @@
 
 Put your favourite apps, HDMI inputs and unfinished shows on one screen. Use your phone to search instead of clicking through an on-screen keyboard.
 
-**[Download the offline demo](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/main.zip)** · [Set up with AI](#set-up-with-ai) · [Manual setup](docs/INSTALL.md) · [♥ Support the project](DONATE.md)
+**[Download the offline demo](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/main.zip)** · [Check compatibility](docs/COMPATIBILITY.md) · [Setup options](#set-up-with-ai) · [♥ Support the project](DONATE.md)
 
 ![Real Clean Home Plus Home screen with the app dock and trending titles](docs/screenshots/home.jpg)
 
@@ -27,11 +27,11 @@ Put your favourite apps, HDMI inputs and unfinished shows on one screen. Use you
 
 ## Try it on your computer
 
-1. Download the ZIP above and extract the entire folder.
-2. Double-click **preview.html**. Use ← and → to move through apps, or ↑ and ↓ to change the featured title.
-3. Choose **Try the remote**. Swipe, press Home or type a search. The demo shows the action without sending anything to a TV.
+1. Download the ZIP above and extract it.
+2. Open **start.html**. Choose the Home or phone remote demo.
+3. Enter your TV’s retail model and software version to see the right next step.
 
-No account, API key or installation needed. The demos use sample data and run separately. Open the files directly from disk in a desktop browser.
+The demos and compatibility check run locally. They require no account, API key or TV connection.
 
 ## Set up with AI
 
@@ -67,7 +67,7 @@ The launcher does not remove ads inside apps. Streaming services, accounts and m
 
 ## Help keep it free
 
-I started working on this because switching inputs and finding an app on our family TV should be easy. If it helped in your home, [support my work through GitHub Sponsors](DONATE.md). Every feature is free. You can also star the repo or share a [compatibility report](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml).
+I started working on this because switching inputs and finding an app on our family TV should be easy. If it helped in your home, [see how to support the project](DONATE.md). Contributions are optional and every feature is free. You can also star the repo or share a [compatibility report](https://github.com/avinavrawal/vidaa-clean-home-plus/issues/new?template=compatibility.yml).
 
 ## For contributors
 
