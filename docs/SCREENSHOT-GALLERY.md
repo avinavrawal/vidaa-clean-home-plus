@@ -1,8 +1,8 @@
 # Real screenshot gallery
 
-The README currently shows a labelled illustration. Verified real-display captures are pending. No gallery images have been published yet.
+The README gallery uses real TV captures for Home, the app dock, Continue Watching and the streaming picker. The phone remote capture remains pending.
 
-## Planned views
+## Gallery views
 
 | View | What to show | Caption guidance |
 | --- | --- | --- |
@@ -14,10 +14,12 @@ The README currently shows a labelled illustration. Verified real-display captur
 
 ## Review before publishing
 
-Use an existing authorised, read-only capture method. Avoid playback and protected video surfaces. If a display capture is unavailable, ask the owner to provide a photograph or enable an already authorised mirror. Do not install services or change the TV.
+Use an existing authorised capture method without changing TV settings. Avoid playback and protected video surfaces. If a display capture is unavailable, ask the owner to provide a photograph or enable an already authorised mirror. Do not install services or change the TV.
 
 Keep originals outside the repository. Crop or fully obscure QR codes, pairing URLs, account details, private titles, network addresses, location and reflections. Strip metadata and inspect the final pixels at full size and at mobile and desktop thumbnail widths.
 
 Place only reviewed images in `docs/screenshots/`. Use the verified Home image as the README hero and add smaller views with descriptive alt text and accurate captions. Include the model and firmware only when verified and approved for publication. Keep the setup prompt, risk notice and optional donation link intact.
 
 Run `bash tests/check.sh` and check relative Markdown image links before submitting the gallery for review.
+
+The included captures conceal the pairing QR and location. Continue Watching titles are concealed. No device model or firmware claim is made. Capture the phone remote separately with pairing details hidden.

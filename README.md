@@ -4,11 +4,22 @@ Put your favourite apps, HDMI inputs and unfinished shows on one screen. Use you
 
 **[Download the offline demo](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/main.zip)** · [Set up with AI](#set-up-with-ai) · [Manual setup](docs/INSTALL.md) · [♥ Support the project](DONATE.md)
 
-![Illustration of the Clean Home Plus app dock, playback progress and phone keyboard](docs/preview.jpg)
+![Real Clean Home Plus Home screen with the app dock and trending titles](docs/screenshots/home.jpg)
 
-*Illustration with fictional media. The layout, icons and available rows depend on your TV and apps.*
+*Real TV capture. Pairing QR and location are concealed. Available rows and apps depend on your setup.*
 
-[Real screenshot gallery](docs/SCREENSHOT-GALLERY.md) · Capture pending
+## Screenshot gallery
+
+| Continue Watching | Where to watch |
+| --- | --- |
+| [![Continue Watching row with private titles concealed](docs/screenshots/continue-watching.jpg)](docs/screenshots/continue-watching.jpg) | [![Streaming provider picker on the TV](docs/screenshots/where-to-watch.jpg)](docs/screenshots/where-to-watch.jpg) |
+| Resume progress from a configured app. Viewing titles are concealed. | Choose a provider for the selected title. |
+
+[![Selected app in the Home dock](docs/screenshots/apps.jpg)](docs/screenshots/apps.jpg)
+
+*App dock detail from the real display.*
+
+The phone remote screenshot is pending. See the [gallery review notes](docs/SCREENSHOT-GALLERY.md).
 
 ## Try it on your computer
 
