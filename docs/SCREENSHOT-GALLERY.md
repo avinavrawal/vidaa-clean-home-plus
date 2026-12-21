@@ -1,6 +1,6 @@
 # Real screenshot gallery
 
-The README gallery uses real TV captures for Home, the app dock, Continue Watching and the streaming picker. The phone remote capture remains pending.
+The README gallery uses real TV captures for Home, the app dock, Continue Watching and the streaming picker. The phone remote view shows the live interface rendered in a phone-sized browser viewport.
 
 ## Gallery views
 
@@ -10,7 +10,7 @@ The README gallery uses real TV captures for Home, the app dock, Continue Watchi
 | Apps | The app dock or input selector | Describe the selected view and navigation focus. |
 | Continue Watching | A progress row using non-private example titles | Mention that rows depend on configured integrations. |
 | Where to watch | The provider picker for a public example title | Explain the available choices shown. |
-| Phone remote | The paired remote interface on the phone | Show controls with pairing details and private input hidden. |
+| Phone remote | The live remote interface at phone width | Show controls with pairing details and private input hidden. |
 
 ## Review before publishing
 
@@ -22,4 +22,4 @@ Place only reviewed images in `docs/screenshots/`. Use the verified Home image a
 
 Run `bash tests/check.sh` and check relative Markdown image links before submitting the gallery for review.
 
-The included captures conceal the pairing QR and location. Continue Watching titles are concealed. No device model or firmware claim is made. Capture the phone remote separately with pairing details hidden.
+The included captures conceal the pairing QR and location. Continue Watching titles are concealed. No device model or firmware claim is made. The phone remote image excludes pairing details and active app information.

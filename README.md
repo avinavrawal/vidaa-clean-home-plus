@@ -19,7 +19,11 @@ Put your favourite apps, HDMI inputs and unfinished shows on one screen. Use you
 
 *App dock detail from the real display.*
 
-The phone remote screenshot is pending. See the [gallery review notes](docs/SCREENSHOT-GALLERY.md).
+### Phone remote
+
+[<img src="docs/screenshots/phone-remote.jpg" alt="Phone remote showing a typing field, directional pad and playback controls" width="300">](docs/screenshots/phone-remote.jpg)
+
+*The live remote interface rendered at phone width, with pairing details omitted.*
 
 ## Try it on your computer
 
