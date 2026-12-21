@@ -2,7 +2,7 @@
 
 ## Try the demos first
 
-[Download the ZIP](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/restore-offline-launcher-builder.zip), extract it and open **preview.html** directly. Click **Try the remote** to open the second demo. If you see source code, extract the archive and open the HTML file in a browser instead of viewing it on GitHub.
+[Download the ZIP](https://github.com/avinavrawal/vidaa-clean-home-plus/archive/refs/heads/main.zip), extract it and open **start.html**. Try either demo and check your TV model and software version locally. If you see source code, extract the archive and open the HTML file in a browser instead of viewing it on GitHub.
 
 ## Check your setup locally
 

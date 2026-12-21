@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Start here · VIDAA Clean Home Plus</title>
+<style>
+:root { color-scheme: dark; font: 17px/1.55 system-ui, sans-serif; background: #10141a; color: #edf3fa; }
+body { max-width: 42rem; padding: 2rem 1.2rem; margin: auto; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.05; margin: .5rem 0 1rem; }
+h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+a { color: #9bd7ff; text-underline-offset: .2em; }
+section { margin: 1.2rem 0; padding: 1rem; background: #1a222e; border: 1px solid #344154; border-radius: .8rem; }
+label { display: block; margin: .9rem 0 .25rem; }
+input, button { font: inherit; padding: .55rem .65rem; border: 1px solid #74849c; border-radius: .4rem; }
+input { width: min(100%, 24rem); box-sizing: border-box; }
+button, .primary { display: inline-block; margin: .9rem .65rem .2rem 0; background: #9bd7ff; color: #111b25; padding: .55rem .8rem; border-radius: .4rem; font-weight: 650; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #fce286; outline-offset: 3px; }
+p { margin: .5rem 0; }
+#result { margin-top: 1rem; }
+</style>
+<script src="start.js" defer></script>
+</head>
+<body>
+<main>
+<h1>VIDAA Clean Home Plus</h1>
+<p>Try the launcher and phone remote, then see whether your TV matches the reference setup.</p>
+<section aria-labelledby="demo">
+<h2 id="demo">Try the demos</h2>
+<p>Use sample data to try the app dock, browsing and remote controls. Both demos run on your computer.</p>
+<a class="primary" href="preview.html">Open Home demo</a>
+<a href="remote/remote.html">Open phone remote demo</a>
+</section>
+<section aria-labelledby="check">
+<h2 id="check">Check your TV model</h2>
+<p>Find the model and full software version in your TV’s About or System Information screen. Enter them below. This check runs on this page and leaves your TV untouched.</p>
+<form id="compatibility">
+<label for="model">Retail model</label>
+<input id="model" placeholder="Example: 55M650ME" required maxlength="80" autocomplete="off">
+<label for="firmware">Full software version</label>
+<input id="firmware" placeholder="Example: V0000.09.09C.P0930" required maxlength="80" autocomplete="off">
+<div><button type="submit">Check model and version</button></div>
+</form>
+<div id="result" role="status" aria-atomic="true"></div>
+<p><a href="docs/COMPATIBILITY.md">Read compatibility and recovery requirements</a></p>
+<noscript><p>Use the compatibility guide above to check your model manually.</p></noscript>
+</section>
+<p><a href="docs/INSTALL.md#phone-remote">Already installed? Pair your phone</a> · <a href="DONATE.md">Support the project</a></p>
+</main>
+</body>
+</html>
