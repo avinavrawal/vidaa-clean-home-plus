@@ -2,11 +2,9 @@
 
 I wanted my family to be able to turn on the TV, find an app and switch inputs without scrolling past promotions. If this project made your TV easier to use, thank you for trying it.
 
-**[♥ Check GitHub Sponsors for Avinav Rawal](https://github.com/sponsors/avinavrawal)**
+GitHub Sponsors is currently unavailable for this account. When the public profile is active, voluntary contributions can help fund device testing, remote fixes and better setup guides.
 
-My application is awaiting GitHub approval. If the page is unavailable, please check back later. Once active, contributions will help me spend time testing compatibility, fixing the phone remote and improving the setup guide.
-
-Giving is entirely optional. All features and guides are free, with no paid support tier, priority queue or exclusive downloads.
+Giving is optional. All features and guides are free.
 
 ## Help without donating
 
